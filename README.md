@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NoteFlow - AI-Powered Learning Assistant
+
+A full-featured NoteGPT clone built with Next.js 15, TypeScript, Tailwind CSS, and SQLite/Prisma.
+
+## Features
+
+- **YouTube Summarizer** - Extract and summarize YouTube video transcripts
+- **AI Notes Generator** - Transform any content into structured study notes
+- **AI Flashcards** - Generate flashcards from any content
+- **AI Quiz Generator** - Create multiple-choice quizzes automatically
+- **AI Mind Maps** - Visualize concepts with hierarchical mind maps
+- **Document Upload** - Upload and analyze PDFs and text files
+- **AI Chat** - Chat with AI about your content
+- **User Accounts** - Register, login, and save all your work
+- **Dark/Light Mode** - Choose your preferred theme
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React, TypeScript, Tailwind CSS, Framer Motion
+- **Backend**: Next.js API Routes
+- **Database**: SQLite (dev) / PostgreSQL (production) via Prisma ORM
+- **AI**: OpenAI API (or any compatible API, including local Ollama)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone <your-repo-url>
+cd noteflow
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your API keys
+
+# Initialize database
+npx prisma db push
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Using Free Local AI (No API Key Needed)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install [Ollama](https://ollama.ai)
+2. Pull a model: `ollama pull llama3`
+3. Edit `.env`:
+```
+AI_ENDPOINT=http://localhost:11434/v1/chat/completions
+AI_MODEL=llama3
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Using OpenAI
 
-## Learn More
+1. Get an API key from [OpenAI](https://platform.openai.com)
+2. Edit `.env`:
+```
+OPENAI_API_KEY=sk-your-key-here
+AI_ENDPOINT=https://api.openai.com/v1/chat/completions
+AI_MODEL=gpt-3.5-turbo
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Register an account at `/auth/register`
+2. You start with 100 free AI credits
+3. Use any AI tool - each use costs 1 credit
+4. View your history and saved notes in the dashboard
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+noteflow/
+├── prisma/
+│   └── schema.prisma          # Database schema
+├── src/
+│   ├── app/
+│   │   ├── api/               # API routes
+│   │   ├── auth/              # Login/Register pages
+│   │   ├── dashboard/         # Dashboard and tools
+│   │   ├── features/          # Features page
+│   │   ├── pricing/           # Pricing page
+│   │   ├── layout.tsx         # Root layout
+│   │   └── page.tsx           # Landing page
+│   ├── components/
+│   │   ├── ui/                # UI components
+│   │   └── layout/            # Layout components
+│   ├── hooks/                 # Custom hooks
+│   ├── lib/                   # Utilities
+│   ├── stores/                # Zustand stores
+│   └── types/                 # TypeScript types
+└── ...
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Vercel
+
+```bash
+npm run build
+vercel --prod
+```
+
+### Docker
+
+```bash
+docker build -t noteflow .
+docker run -p 3000:3000 noteflow
+```
+
+## License
+
+MIT
